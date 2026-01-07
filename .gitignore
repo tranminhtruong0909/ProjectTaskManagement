@@ -1,0 +1,10 @@
+# Frontend
+ProjectTaskManagementFE/
+# Database backup
+*.bak
+# ASP.NET
+bin/
+obj/
+.vs/
+*.user
+*.suo
