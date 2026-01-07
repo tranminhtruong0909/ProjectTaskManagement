@@ -1,0 +1,8 @@
+# Ignore everything
+*
+
+# Allow database backups
+!*.bak
+
+# Allow gitignore itself
+!.gitignore
