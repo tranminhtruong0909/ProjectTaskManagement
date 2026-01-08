@@ -1,0 +1,61 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using ProjectTaskManagement.Application.Services.Boards;
+using ProjectTaskManagement.Domain.Entities;
+
+namespace ProjectTaskManagement.Host.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class BoardController : ControllerBase
+    {
+        private readonly IBoardAppService _boardAppService;
+        public BoardController(IBoardAppService boardAppService)
+        {
+            _boardAppService = boardAppService;
+        }
+        [HttpGet("GetAll")]
+        public ActionResult<List<Board>> GetAll()
+        {
+            var users = _boardAppService.GetAll();
+            return Ok(users);
+        }
+
+        [HttpGet("GetById/{id}")]
+        public async Task<ActionResult<Board>> GetById(int id)
+        {
+            var user = await _boardAppService.GetByIdAsync(id);
+            if (user == null)
+            {
+                return NotFound();
+            }
+            return Ok(user);
+        }
+
+        [HttpPost("Create")]
+        public async Task<ActionResult> Create([FromBody] Board board)
+        {
+            await _boardAppService.AddAsync(board);
+            return CreatedAtAction(nameof(GetById), new { id = board.Id }, board);
+        }
+
+        [HttpPut("Update/{id}")]
+        public async Task<ActionResult> Update(int id, [FromBody] Board board)
+        {
+            if (id != board.Id)
+            {
+                return BadRequest();
+            }
+            await _boardAppService.UpdateAsync(board);
+            return NoContent();
+        }
+
+        [HttpDelete("Delete/{id}")]
+        public async Task<ActionResult> Delete(int id)
+        {
+            await _boardAppService.DeleteAsync(id);
+            return NoContent();
+        }
+
+
+    }
+}

@@ -1,0 +1,6 @@
+@ProjectTaskManagement_HostAddress = http://localhost:5219
+
+GET {{ProjectTaskManagement_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
