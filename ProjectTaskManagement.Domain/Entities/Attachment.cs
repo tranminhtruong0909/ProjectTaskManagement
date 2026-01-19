@@ -10,7 +10,7 @@ namespace ProjectTaskManagement.Domain.Entities
     public class Attachment : BaseEntity<int>
     {
         public int TaskId { get; set; }
-        public int UserId { get; set; }
+        public int BoardMemberId { get; set; }
         public string Filename { get; set; }
         public string OriginalFilename { get; set; }
         public string FileUrl { get; set; }
@@ -18,6 +18,6 @@ namespace ProjectTaskManagement.Domain.Entities
         public string MimeType { get; set; }
         public DateTime UploadedAt { get; set; } = DateTime.UtcNow;
         public virtual TaskItem Task { get; set; }
-        public virtual User User { get; set; }
+        public virtual BoardMember BoardMember { get; set; }
     }
 }

@@ -32,6 +32,17 @@ namespace ProjectTaskManagement.Host.Controllers
             return Ok(user);
         }
 
+        [HttpGet("GetTaskListByBoardId")]
+        public async Task<ActionResult<TaskList>> GetTaskListByBoardId(int boardId)
+        {
+            var taskList = await _taskListAppService.GetTaskListByBoardIdAsync(boardId);
+            if (taskList == null)
+            {
+                return NotFound();
+            }
+            return Ok(taskList);
+        }
+
         [HttpPost("Create")]
         public async Task<ActionResult> Create([FromBody] TaskList taskList)
         {

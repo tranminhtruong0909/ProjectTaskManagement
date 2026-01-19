@@ -14,9 +14,9 @@ namespace ProjectTaskManagement.Domain.Entities
         public bool IsChecked { get; set; } = false;
         public int Order { get; set; }
         public DateTime? DueDate { get; set; }
-        public int? AssignedUserId { get; set; }
+        public int? BoardMemberId { get; set; }
 
         public virtual Checklist Checklist { get; set; }
-        public virtual User AssignedUser { get; set; }
+        public virtual BoardMember BoardMember { get; set; }
     }
 }

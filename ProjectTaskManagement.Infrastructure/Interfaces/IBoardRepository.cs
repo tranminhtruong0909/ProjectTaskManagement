@@ -11,5 +11,6 @@ namespace ProjectTaskManagement.Infrastructure.Interfaces
 {
     public interface IBoardRepository: IRepository<Board>
     {
+        Task<List<Board>> GetBoardsByWorkspaceIdAsync(int workspaceId);
     }
 }

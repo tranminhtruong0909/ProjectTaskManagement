@@ -9,11 +9,9 @@ using ProjectTaskManagement.Infrastructure.Repositories.ChecklistItems;
 using ProjectTaskManagement.Infrastructure.Repositories.Checklists;
 using ProjectTaskManagement.Infrastructure.Repositories.ConversationParticipants;
 using ProjectTaskManagement.Infrastructure.Repositories.Conversations;
-using ProjectTaskManagement.Infrastructure.Repositories.Labels;
 using ProjectTaskManagement.Infrastructure.Repositories.TaskAssignees;
 using ProjectTaskManagement.Infrastructure.Repositories.TaskComments;
 using ProjectTaskManagement.Infrastructure.Repositories.TaskItems;
-using ProjectTaskManagement.Infrastructure.Repositories.TaskLabels;
 using ProjectTaskManagement.Infrastructure.Repositories.TaskLists;
 using ProjectTaskManagement.Infrastructure.Repositories.Token;
 using ProjectTaskManagement.Infrastructure.Repositories.Users;
@@ -38,13 +36,11 @@ namespace ProjectTaskManagement.Infrastructure.Configurations
             services.AddScoped<IBoardRepository, BoardRepository>();
             services.AddScoped<IBoardMemberRepository, BoardMemberRepository>();
             services.AddScoped<ITaskListRepository, TaskListRepository>();
-            services.AddScoped<ITaskLabelRepository, TaskLabelRepository>();
             services.AddScoped<ITaskItemRepository, TaskItemRepository>();
             services.AddScoped<ITaskCommentRepository, TaskCommentRepository>();
             services.AddScoped<ITaskAssigneeRepository, TaskAssigneeRepository>();
             services.AddScoped<ICheckListRepository, CheckListRepository>();
             services.AddScoped<IChecklistItemRepository, ChecklistItemRepository>();
-            services.AddScoped<ILabelRepository, LabelRepository>();
             services.AddScoped<IConversationRepository, ConversationRepository>();
             services.AddScoped<IConversationParticipantRepository, ConversationParticipantRepository>();
 

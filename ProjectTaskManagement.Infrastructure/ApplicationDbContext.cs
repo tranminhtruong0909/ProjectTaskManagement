@@ -7,12 +7,12 @@ namespace ProjectTaskManagement.Infrastructure
 {
     public class ApplicationDbContext : DbContext
     {
-        private readonly int _currentUserId;
+        //private readonly int _currentUserId;
 
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
         : base(options)
         {
-            _currentUserId = 1;
+            //_currentUserId = 1;
         }
 
         public DbSet<User> Users { get; set; }
@@ -24,13 +24,11 @@ namespace ProjectTaskManagement.Infrastructure
         public DbSet<ConversationParticipant> ConversationParticipants { get; set; }
         public DbSet<Checklist> Checklists { get; set; }
         public DbSet<ChecklistItem> ChecklistItems { get; set; }
-        public DbSet<Label> Labels { get; set; }
         public DbSet<Message> Message { get; set; }
         public DbSet<Notification> Notifications { get; set; }
         public DbSet<TaskAssignee> TaskAssignees { get; set; }
         public DbSet<TaskComment> TaskComments { get; set; }
         public DbSet<TaskItem> TaskItems { get; set; }
-        public DbSet<TaskLabel> TaskLabels { get; set; }
         public DbSet<TaskList> TaskLists { get; set; }
         public DbSet<Workspace> Workspaces { get; set; }
 
@@ -62,30 +60,6 @@ namespace ProjectTaskManagement.Infrastructure
                 .WithMany()
                 .HasForeignKey(m => m.SenderId)
                 .OnDelete(DeleteBehavior.Restrict);
-
-            modelBuilder.Entity<Attachment>()
-                .HasOne(a => a.User)
-                .WithMany()
-                .HasForeignKey(a => a.UserId)
-                .OnDelete(DeleteBehavior.Restrict);
-
-            modelBuilder.Entity<TaskAssignee>()
-                .HasOne(ta => ta.User)
-                .WithMany()
-                .HasForeignKey(ta => ta.UserId)
-                .OnDelete(DeleteBehavior.Restrict);
-
-            modelBuilder.Entity<TaskComment>()
-                .HasOne(tc => tc.User)
-                .WithMany()
-                .HasForeignKey(tc => tc.UserId)
-                .OnDelete(DeleteBehavior.Restrict);
-
-            modelBuilder.Entity<TaskLabel>()
-                .HasOne(tl => tl.Label)
-                .WithMany(l => l.TaskLabels)
-                .HasForeignKey(tl => tl.LabelId)
-                .OnDelete(DeleteBehavior.Restrict);
         }
 
         public override int SaveChanges()
@@ -115,14 +89,14 @@ namespace ProjectTaskManagement.Infrastructure
                 if (entry.State == EntityState.Added)
                 {
                     entity.CreatedAt = DateTime.UtcNow;
-                    entity.CreatedBy = _currentUserId;
+                    //entity.CreatedBy = _currentUserId;
                     entity.IsDeleted = false;
                 }
 
                 if (entry.State == EntityState.Modified)
                 {
                     entity.UpdatedAt = DateTime.UtcNow;
-                    entity.UpdatedBy = _currentUserId;
+                    //entity.UpdatedBy = _currentUserId;
                 }
 
                 if (entry.State == EntityState.Deleted)
@@ -130,7 +104,7 @@ namespace ProjectTaskManagement.Infrastructure
                     entry.State = EntityState.Modified; // Soft delete
                     entity.IsDeleted = true;
                     entity.UpdatedAt = DateTime.UtcNow;
-                    entity.UpdatedBy = _currentUserId;
+                    //entity.UpdatedBy = _currentUserId;
                 }
             }
         }

@@ -31,6 +31,17 @@ namespace ProjectTaskManagement.Host.Controllers
             return Ok(user);
         }
 
+        [HttpGet("GetBoardMembersByBoardId/{id}")]
+        public async Task<ActionResult<BoardMember>> GetBoardMembersByBoardId(int id)
+        {
+            var boardMembers = await _boardMemberAppService.GetBoardMembersByBoardIdAsync(id);
+            if (boardMembers == null)
+            {
+                return NotFound();
+            }
+            return Ok(boardMembers);
+        }
+
         [HttpPost("Create")]
         public async Task<ActionResult> Create([FromBody] BoardMember boardMember)
         {

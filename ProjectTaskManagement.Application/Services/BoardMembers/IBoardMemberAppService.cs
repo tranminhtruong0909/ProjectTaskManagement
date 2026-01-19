@@ -10,5 +10,6 @@ namespace ProjectTaskManagement.Application.Services.BoardMembers
 {
     public interface IBoardMemberAppService: IRepository<BoardMember>
     {
+        Task<List<BoardMember>> GetBoardMembersByBoardIdAsync(int boardId);
     }
 }
