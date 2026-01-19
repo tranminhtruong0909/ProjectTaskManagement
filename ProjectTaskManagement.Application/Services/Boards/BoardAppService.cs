@@ -1,4 +1,5 @@
-﻿using ProjectTaskManagement.Domain.Entities;
+﻿using ProjectTaskManagement.Application.Services.Boards.Dtos;
+using ProjectTaskManagement.Domain.Entities;
 using ProjectTaskManagement.Infrastructure.Base.Interface;
 using ProjectTaskManagement.Infrastructure.Interfaces;
 using System;
@@ -12,9 +13,11 @@ namespace ProjectTaskManagement.Application.Services.Boards
     public class BoardAppService: IBoardAppService
     {
         private readonly IBoardRepository _boardRepository;
-        public BoardAppService (IBoardRepository boardRepository)
+        private readonly IBoardMemberRepository _boardMemberRepository;
+        public BoardAppService (IBoardRepository boardRepository, IBoardMemberRepository boardMemberRepository)
         {
             _boardRepository = boardRepository;
+            _boardMemberRepository = boardMemberRepository;
         }
 
         Task IRepository<Board>.AddAsync(Board entity)
@@ -42,6 +45,37 @@ namespace ProjectTaskManagement.Application.Services.Boards
         Task IRepository<Board>.UpdateAsync(Board entity)
         {
             return _boardRepository.UpdateAsync(entity);
+        }
+
+
+        public Task<List<Board>> GetBoardsByWorkspaceIdAsync(int workspaceId)
+        {
+            return _boardRepository.GetBoardsByWorkspaceIdAsync(workspaceId);
+        }
+
+        public async Task<int> CreateBoardAsync(CreateBoardDto dto, int currentUserId)
+        {
+            var board = new Board
+            {
+                Name = dto.Name,
+                WorkspaceId = dto.WorkspaceId,
+                BackgroundImage = dto.BackgroundImage,
+                Description = dto.Description
+            };
+
+            await _boardRepository.AddAsync(board);
+
+            var boardMember = new BoardMember
+            {
+                BoardId = board.Id,
+                UserId = currentUserId,
+                Role = "Admin",
+                CreatedBy = currentUserId
+            };
+
+            await _boardMemberRepository.AddAsync(boardMember);
+
+            return board.Id;
         }
     }
 }

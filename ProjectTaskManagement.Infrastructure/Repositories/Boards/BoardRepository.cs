@@ -1,4 +1,5 @@
-﻿using ProjectTaskManagement.Domain.Entities;
+﻿using Microsoft.EntityFrameworkCore;
+using ProjectTaskManagement.Domain.Entities;
 using ProjectTaskManagement.Infrastructure.Base.Repositories;
 using ProjectTaskManagement.Infrastructure.Interfaces;
 using System;
@@ -13,6 +14,13 @@ namespace ProjectTaskManagement.Infrastructure.Repositories.Boards
     {
         public BoardRepository(ApplicationDbContext context) : base(context)
         {
+        }
+
+        public async Task<List<Board>> GetBoardsByWorkspaceIdAsync(int workspaceId)
+        {
+            return await _context.Boards
+                .Where(b => b.WorkspaceId == workspaceId)
+                .ToListAsync();
         }
     }
 }

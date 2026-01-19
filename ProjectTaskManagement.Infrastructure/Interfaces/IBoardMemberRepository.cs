@@ -10,5 +10,6 @@ namespace ProjectTaskManagement.Infrastructure.Interfaces
 {
     public interface IBoardMemberRepository: IRepository<BoardMember>
     {
+        Task<List<BoardMember>> GetBoardMembersByBoardIdAsync(int boardId);
     }
 }

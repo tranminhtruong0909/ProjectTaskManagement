@@ -37,11 +37,14 @@ namespace ProjectTaskManagement.Application.Services.TaskLists
             return _taskListRepository.GetByIdAsync(id);
         }
 
-
-
         Task IRepository<TaskList>.UpdateAsync(TaskList entity)
         {
             return _taskListRepository.UpdateAsync(entity); 
+        }
+
+        public Task<List<TaskList>> GetTaskListByBoardIdAsync(int boardId)
+        {
+            return _taskListRepository.GetTaskListByBoardIdAsync (boardId);
         }
     }
 }

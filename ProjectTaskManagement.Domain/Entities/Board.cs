@@ -19,8 +19,8 @@ namespace ProjectTaskManagement.Domain.Entities
         public int WorkspaceId { get; set; }
         public Workspace? Workspace { get; set; } = default!;
 
-        [MaxLength(20)]
-        public string BackgroundColor { get; set; } = "#0079bf";
+        [MaxLength(500)]
+        public string? BackgroundImage { get; set; }
 
         [MaxLength(20)]
         public string Visibility { get; set; } = "private";

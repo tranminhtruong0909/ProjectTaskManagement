@@ -10,5 +10,6 @@ namespace ProjectTaskManagement.Application.Services.TaskLists
 {
     public interface ITaskListAppService: IRepository<TaskList>
     {
+        Task<List<TaskList>> GetTaskListByBoardIdAsync(int boardId);
     }
 }

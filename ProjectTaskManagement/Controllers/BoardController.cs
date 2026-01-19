@@ -1,5 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using ProjectTaskManagement.Application.Services.Boards;
+using ProjectTaskManagement.Application.Services.Boards.Dtos;
+
+//using ProjectTaskManagement.Application.Services.Boards.Dtos;
 using ProjectTaskManagement.Domain.Entities;
 
 namespace ProjectTaskManagement.Host.Controllers
@@ -31,12 +34,35 @@ namespace ProjectTaskManagement.Host.Controllers
             return Ok(user);
         }
 
-        [HttpPost("Create")]
-        public async Task<ActionResult> Create([FromBody] Board board)
+        [HttpGet("GetBoardsByWorkspaceId/{id}")]
+        public async Task<ActionResult<Board>> GetBoardsByWorkspaceId(int id)
         {
-            await _boardAppService.AddAsync(board);
-            return CreatedAtAction(nameof(GetById), new { id = board.Id }, board);
+            var boards = await _boardAppService.GetBoardsByWorkspaceIdAsync(id);
+            if (boards == null)
+            {
+                return NotFound();
+            }
+            return Ok(boards);
         }
+
+        //[HttpPost("Create")]
+        //public async Task<ActionResult> Create([FromBody] Board board)
+        //{
+        //    await _boardAppService.AddAsync(board);
+        //    return CreatedAtAction(nameof(GetById), new { id = board.Id }, board);
+        //}
+
+        [HttpPost("Create")]
+        public async Task<ActionResult> Create(CreateBoardDto board, int currenUserId)
+        {
+            var boardId = await _boardAppService.CreateBoardAsync(board, currenUserId);
+            return Ok(new
+            {
+                boardId = boardId,
+                message = "Create board successfully"
+            });
+        }
+
 
         [HttpPut("Update/{id}")]
         public async Task<ActionResult> Update(int id, [FromBody] Board board)

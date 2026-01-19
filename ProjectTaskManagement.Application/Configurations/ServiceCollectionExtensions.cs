@@ -5,11 +5,9 @@ using ProjectTaskManagement.Application.Services.Boards;
 using ProjectTaskManagement.Application.Services.CheckLists;
 using ProjectTaskManagement.Application.Services.ConversationParticipants;
 using ProjectTaskManagement.Application.Services.Conversations;
-using ProjectTaskManagement.Application.Services.Labels;
 using ProjectTaskManagement.Application.Services.TaskAssignees;
 using ProjectTaskManagement.Application.Services.TaskComments;
 using ProjectTaskManagement.Application.Services.TaskItems;
-using ProjectTaskManagement.Application.Services.TaskLabels;
 using ProjectTaskManagement.Application.Services.TaskLists;
 using ProjectTaskManagement.Application.Services.Users;
 using ProjectTaskManagement.Application.Services.Workspaces;
@@ -36,11 +34,9 @@ namespace ProjectTaskManagement.Application.Configurations
             services.AddScoped<IBoardMemberAppService, BoardMemberAppService> ();
             services.AddScoped<ITaskListAppService, TaskListAppService> ();
             services.AddScoped<ITaskItemAppService, TaskItemAppService> ();
-            services.AddScoped<ITaskLabelAppService, TaskLabelAppService > ();
             services.AddScoped<ITaskCommentAppService, TaskCommentAppService> ();
             services.AddScoped<ITaskAssigneeAppService, TaskAssigneeAppService> ();
             services.AddScoped<ICheckListAppService, CheckListAppService> ();
-            services.AddScoped<ILabelAppService, LabelAppService>();
             services.AddScoped<IConversationAppService, ConversationAppService>();
             services.AddScoped<IConversationParticipantAppService, ConversationParticipantAppService>();
 

@@ -42,5 +42,11 @@ namespace ProjectTaskManagement.Application.Services.BoardMembers
         {
             return _boardMemberRepository.UpdateAsync(entity);
         }
+
+        public Task<List<BoardMember>> GetBoardMembersByBoardIdAsync(int boardId)
+        {
+            return _boardMemberRepository.GetBoardMembersByBoardIdAsync(boardId);
+        }
+
     }
 }

@@ -15,9 +15,10 @@ namespace ProjectTaskManagement.Domain.Entities
         public int Order { get; set; }
         public DateTime? DueDate { get; set; }
         public bool IsCompleted { get; set; } = false;
-        public string? CoverColor { get; set; }
+        public string? Labels { get; set; }
         public virtual TaskList? List { get; set; }
         public virtual ICollection<TaskAssignee>? Assignees { get; set; }
-        public virtual ICollection<TaskLabel>? TaskLabels { get; set; }
+        public DateTime? StartDate { get; set; }
+        public DateTime? EndDate { get; set; }
     }
 }
