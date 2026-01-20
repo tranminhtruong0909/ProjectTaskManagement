@@ -253,6 +253,9 @@ namespace ProjectTaskManagement.Infrastructure.Migrations
                     b.Property<int>("Order")
                         .HasColumnType("int");
 
+                    b.Property<int>("TaskId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
 
@@ -264,6 +267,8 @@ namespace ProjectTaskManagement.Infrastructure.Migrations
                     b.HasIndex("BoardMemberId");
 
                     b.HasIndex("ChecklistId");
+
+                    b.HasIndex("TaskId");
 
                     b.ToTable("ChecklistItems");
                 });
@@ -870,9 +875,17 @@ namespace ProjectTaskManagement.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("ProjectTaskManagement.Domain.Entities.TaskItem", "Task")
+                        .WithMany()
+                        .HasForeignKey("TaskId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("BoardMember");
 
                     b.Navigation("Checklist");
+
+                    b.Navigation("Task");
                 });
 
             modelBuilder.Entity("ProjectTaskManagement.Domain.Entities.Conversation", b =>

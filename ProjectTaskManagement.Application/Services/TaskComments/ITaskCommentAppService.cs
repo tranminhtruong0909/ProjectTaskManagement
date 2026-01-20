@@ -10,5 +10,6 @@ namespace ProjectTaskManagement.Application.Services.TaskComments
 {
     public interface ITaskCommentAppService: IRepository<TaskComment>
     {
+        Task<List<TaskComment>> GetByTaskItemIdAsync(int taskItemId);
     }
 }

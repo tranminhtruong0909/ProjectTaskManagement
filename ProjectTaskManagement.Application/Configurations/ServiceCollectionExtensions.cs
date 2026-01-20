@@ -1,7 +1,9 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using ProjectTaskManagement.Application.Services.Attachments;
 using ProjectTaskManagement.Application.Services.Authen;
 using ProjectTaskManagement.Application.Services.BoardMembers;
 using ProjectTaskManagement.Application.Services.Boards;
+using ProjectTaskManagement.Application.Services.ChecklistItems;
 using ProjectTaskManagement.Application.Services.CheckLists;
 using ProjectTaskManagement.Application.Services.ConversationParticipants;
 using ProjectTaskManagement.Application.Services.Conversations;
@@ -11,6 +13,7 @@ using ProjectTaskManagement.Application.Services.TaskItems;
 using ProjectTaskManagement.Application.Services.TaskLists;
 using ProjectTaskManagement.Application.Services.Users;
 using ProjectTaskManagement.Application.Services.Workspaces;
+using ProjectTaskManagement.Domain.Entities;
 using ProjectTaskManagement.Infrastructure.Interfaces;
 using ProjectTaskManagement.Infrastructure.Repositories.Token;
 using ProjectTaskManagement.Infrastructure.Repositories.Users;
@@ -39,6 +42,8 @@ namespace ProjectTaskManagement.Application.Configurations
             services.AddScoped<ICheckListAppService, CheckListAppService> ();
             services.AddScoped<IConversationAppService, ConversationAppService>();
             services.AddScoped<IConversationParticipantAppService, ConversationParticipantAppService>();
+            services.AddScoped<IChecklistItemAppService, ChecklistItemAppService>();
+            services.AddScoped<IAttachmentAppService, AttachmentAppService>();
 
 
             return services;

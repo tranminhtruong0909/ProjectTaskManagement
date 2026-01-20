@@ -36,6 +36,11 @@ namespace ProjectTaskManagement.Application.Services.TaskComments
             return _taskCommentRepository.GetByIdAsync(id);
         }
 
+        public Task<List<TaskComment>> GetByTaskItemIdAsync(int taskItemId)
+        {
+            return _taskCommentRepository.GetByTaskItemIdAsync(taskItemId);
+        }
+
         public Task UpdateAsync(TaskComment entity)
         {
             return _taskCommentRepository.UpdateAsync(entity);

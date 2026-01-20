@@ -10,5 +10,6 @@ namespace ProjectTaskManagement.Application.Services.TaskAssignees
 {
     public interface ITaskAssigneeAppService: IRepository<TaskAssignee>
     {
+        Task<List<TaskAssignee>> GetByTaskItemIdAsync(int taskItemId);
     }
 }

@@ -32,6 +32,17 @@ namespace ProjectTaskManagement.Host.Controllers
             return Ok(user);
         }
 
+        [HttpGet("GetByTaskItemIdAsync/{id}")]
+        public async Task<ActionResult<List<TaskComment>>> GetByTaskItemId(int id)
+        {
+            var taskComment = await _taskCommentAppService.GetByTaskItemIdAsync(id);
+            if (taskComment == null)
+            {
+                return NotFound();
+            }
+            return Ok(taskComment);
+        }
+
         [HttpPost("Create")]
         public async Task<ActionResult> Create([FromBody] TaskComment taskItem)
         {

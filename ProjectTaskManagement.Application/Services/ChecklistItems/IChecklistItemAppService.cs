@@ -10,5 +10,6 @@ namespace ProjectTaskManagement.Application.Services.ChecklistItems
 {
     public interface IChecklistItemAppService:IRepository<ChecklistItem>
     {
+        Task<List<ChecklistItem>> GetByTaskItemIdAsync(int taskItemId);
     }
 }

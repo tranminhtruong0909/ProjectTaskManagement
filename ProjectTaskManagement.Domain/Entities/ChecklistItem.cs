@@ -15,8 +15,9 @@ namespace ProjectTaskManagement.Domain.Entities
         public int Order { get; set; }
         public DateTime? DueDate { get; set; }
         public int? BoardMemberId { get; set; }
-
+        public int TaskId { get; set; }
         public virtual Checklist Checklist { get; set; }
         public virtual BoardMember BoardMember { get; set; }
+        public virtual TaskItem Task { get; set; }
     }
 }

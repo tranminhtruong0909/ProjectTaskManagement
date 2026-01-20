@@ -10,5 +10,6 @@ namespace ProjectTaskManagement.Infrastructure.Interfaces
 {
     public interface ITaskAssigneeRepository: IRepository<TaskAssignee>
     {
+        Task<List<TaskAssignee>> GetByTaskItemIdAsync(int taskItemId);
     }
 }

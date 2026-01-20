@@ -42,5 +42,10 @@ namespace ProjectTaskManagement.Application.Services.TaskAssignees
         {
             return _taskAssigneeRepository.UpdateAsync(entity);
         }
+
+        public Task<List<TaskAssignee>> GetByTaskItemIdAsync(int taskItemId)
+        {
+            return _taskAssigneeRepository.GetByTaskItemIdAsync(taskItemId);
+        }
     }
 }

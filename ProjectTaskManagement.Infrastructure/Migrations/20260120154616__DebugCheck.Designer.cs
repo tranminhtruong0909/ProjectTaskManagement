@@ -12,8 +12,8 @@ using ProjectTaskManagement.Infrastructure;
 namespace ProjectTaskManagement.Infrastructure.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20260119172931_AddBoardMemberRelations")]
-    partial class AddBoardMemberRelations
+    [Migration("20260120154616__DebugCheck")]
+    partial class _DebugCheck
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -228,9 +228,6 @@ namespace ProjectTaskManagement.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int?>("BoardMemberId")
-                        .HasColumnType("int");
-
                     b.Property<int>("ChecklistId")
                         .HasColumnType("int");
 
@@ -263,8 +260,6 @@ namespace ProjectTaskManagement.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("BoardMemberId");
 
                     b.HasIndex("ChecklistId");
 
@@ -863,17 +858,11 @@ namespace ProjectTaskManagement.Infrastructure.Migrations
 
             modelBuilder.Entity("ProjectTaskManagement.Domain.Entities.ChecklistItem", b =>
                 {
-                    b.HasOne("ProjectTaskManagement.Domain.Entities.BoardMember", "BoardMember")
-                        .WithMany()
-                        .HasForeignKey("BoardMemberId");
-
                     b.HasOne("ProjectTaskManagement.Domain.Entities.Checklist", "Checklist")
                         .WithMany("Items")
                         .HasForeignKey("ChecklistId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.Navigation("BoardMember");
 
                     b.Navigation("Checklist");
                 });

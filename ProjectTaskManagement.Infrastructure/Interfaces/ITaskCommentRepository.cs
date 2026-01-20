@@ -10,5 +10,6 @@ namespace ProjectTaskManagement.Infrastructure.Interfaces
 {
     public interface ITaskCommentRepository: IRepository<TaskComment>
     {
+        Task<List<TaskComment>> GetByTaskItemIdAsync(int taskItemId);
     }
 }

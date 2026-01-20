@@ -1,4 +1,5 @@
-﻿using ProjectTaskManagement.Domain.Entities;
+﻿using Microsoft.EntityFrameworkCore;
+using ProjectTaskManagement.Domain.Entities;
 using ProjectTaskManagement.Infrastructure.Base.Repositories;
 using ProjectTaskManagement.Infrastructure.Interfaces;
 using System;
@@ -12,5 +13,12 @@ namespace ProjectTaskManagement.Infrastructure.Repositories.TaskComments
     public class TaskCommentRepository: Repository<TaskComment>, ITaskCommentRepository
     {
         public TaskCommentRepository(ApplicationDbContext context) : base(context) { }
+        public async Task<List<TaskComment>> GetByTaskItemIdAsync(int taskItemId)
+        {
+            return await _context.TaskComments
+                .Where(x => x.TaskId == taskItemId)
+                .Include(x => x.BoardMember)
+                .ToListAsync();
+        }
     }
 }

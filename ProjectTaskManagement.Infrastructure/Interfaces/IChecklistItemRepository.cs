@@ -10,5 +10,6 @@ namespace ProjectTaskManagement.Infrastructure.Interfaces
 {
     public interface IChecklistItemRepository:IRepository<ChecklistItem>
     {
+        Task<List<ChecklistItem>> GetByTaskItemIdAsync(int taskItemId);
     }
 }

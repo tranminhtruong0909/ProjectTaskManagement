@@ -2,6 +2,7 @@
 using ProjectTaskManagement.Domain.Entities;
 using ProjectTaskManagement.Infrastructure.Base.Repositories;
 using ProjectTaskManagement.Infrastructure.Interfaces;
+using ProjectTaskManagement.Infrastructure.Repositories.Attachments;
 using ProjectTaskManagement.Infrastructure.Repositories.Authen;
 using ProjectTaskManagement.Infrastructure.Repositories.BoardMembers;
 using ProjectTaskManagement.Infrastructure.Repositories.Boards;
@@ -43,6 +44,7 @@ namespace ProjectTaskManagement.Infrastructure.Configurations
             services.AddScoped<IChecklistItemRepository, ChecklistItemRepository>();
             services.AddScoped<IConversationRepository, ConversationRepository>();
             services.AddScoped<IConversationParticipantRepository, ConversationParticipantRepository>();
+            services.AddScoped<IAttachmentRepository, AttachmentRepository>();
 
             return services;
         }

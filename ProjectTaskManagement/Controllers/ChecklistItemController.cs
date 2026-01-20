@@ -33,6 +33,19 @@ namespace ProjectTaskManagement.Host.Controllers
             return Ok(user);
         }
 
+        [HttpGet("GetByTaskItemIdAsync/{id}")]
+        public async Task<ActionResult<List<ChecklistItem>>> GetByTaskItemId(int id)
+        {
+            var checklistItems = await _checklistItemAppService.GetByTaskItemIdAsync(id);
+
+            if (checklistItems == null || !checklistItems.Any())
+            {
+                return NotFound();
+            }
+
+            return Ok(checklistItems);
+        }
+
         [HttpPost("Create")]
         public async Task<ActionResult> Create([FromBody] ChecklistItem checklistItem)
         {

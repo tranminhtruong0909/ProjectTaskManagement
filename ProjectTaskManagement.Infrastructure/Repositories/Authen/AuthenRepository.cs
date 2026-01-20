@@ -89,6 +89,16 @@ namespace ProjectTaskManagement.Infrastructure.Repositories.Authen
             _context.Users.Add(newUser);
             await _context.SaveChangesAsync();
 
+            var workspace = new Workspace
+            {
+                Name = $"Workspace của {newUser.Username}",
+                Description = "Workspace mặc định",
+                OwnerId = newUser.Id
+            };
+
+            _context.Workspaces.Add(workspace);
+            await _context.SaveChangesAsync();
+
             return BaseResponse<string>.Success("Tạo tài khoản thành công");
         }
 

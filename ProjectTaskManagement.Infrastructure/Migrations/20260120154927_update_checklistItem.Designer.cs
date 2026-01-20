@@ -12,8 +12,8 @@ using ProjectTaskManagement.Infrastructure;
 namespace ProjectTaskManagement.Infrastructure.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20260119171908_UpdateTaskItem_AddLabels_RemoveCoverColor")]
-    partial class UpdateTaskItem_AddLabels_RemoveCoverColor
+    [Migration("20260120154927_update_checklistItem")]
+    partial class update_checklistItem
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -32,6 +32,9 @@ namespace ProjectTaskManagement.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BoardMemberId")
+                        .HasColumnType("int");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
@@ -73,14 +76,11 @@ namespace ProjectTaskManagement.Infrastructure.Migrations
                     b.Property<DateTime>("UploadedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("UserId")
-                        .HasColumnType("int");
-
                     b.HasKey("Id");
 
-                    b.HasIndex("TaskId");
+                    b.HasIndex("BoardMemberId");
 
-                    b.HasIndex("UserId");
+                    b.HasIndex("TaskId");
 
                     b.ToTable("Attachments");
                 });
@@ -228,7 +228,7 @@ namespace ProjectTaskManagement.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int?>("AssignedUserId")
+                    b.Property<int?>("BoardMemberId")
                         .HasColumnType("int");
 
                     b.Property<int>("ChecklistId")
@@ -256,6 +256,9 @@ namespace ProjectTaskManagement.Infrastructure.Migrations
                     b.Property<int>("Order")
                         .HasColumnType("int");
 
+                    b.Property<int>("TaskId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
 
@@ -264,9 +267,11 @@ namespace ProjectTaskManagement.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("AssignedUserId");
+                    b.HasIndex("BoardMemberId");
 
                     b.HasIndex("ChecklistId");
+
+                    b.HasIndex("TaskId");
 
                     b.ToTable("ChecklistItems");
                 });
@@ -530,6 +535,9 @@ namespace ProjectTaskManagement.Infrastructure.Migrations
                     b.Property<DateTime>("AssignedAt")
                         .HasColumnType("datetime2");
 
+                    b.Property<int>("BoardMemberId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
@@ -548,14 +556,11 @@ namespace ProjectTaskManagement.Infrastructure.Migrations
                     b.Property<int?>("UpdatedBy")
                         .HasColumnType("int");
 
-                    b.Property<int>("UserId")
-                        .HasColumnType("int");
-
                     b.HasKey("Id");
 
-                    b.HasIndex("TaskId");
+                    b.HasIndex("BoardMemberId");
 
-                    b.HasIndex("UserId");
+                    b.HasIndex("TaskId");
 
                     b.ToTable("TaskAssignees");
                 });
@@ -567,6 +572,9 @@ namespace ProjectTaskManagement.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BoardMemberId")
+                        .HasColumnType("int");
 
                     b.Property<string>("Content")
                         .IsRequired()
@@ -590,14 +598,11 @@ namespace ProjectTaskManagement.Infrastructure.Migrations
                     b.Property<int?>("UpdatedBy")
                         .HasColumnType("int");
 
-                    b.Property<int>("UserId")
-                        .HasColumnType("int");
-
                     b.HasKey("Id");
 
-                    b.HasIndex("TaskId");
+                    b.HasIndex("BoardMemberId");
 
-                    b.HasIndex("UserId");
+                    b.HasIndex("TaskId");
 
                     b.ToTable("TaskComments");
                 });
@@ -622,6 +627,9 @@ namespace ProjectTaskManagement.Infrastructure.Migrations
                     b.Property<DateTime?>("DueDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<DateTime?>("EndDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<bool>("IsCompleted")
                         .HasColumnType("bit");
 
@@ -640,6 +648,9 @@ namespace ProjectTaskManagement.Infrastructure.Migrations
 
                     b.Property<int>("Order")
                         .HasColumnType("int");
+
+                    b.Property<DateTime?>("StartDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
@@ -797,21 +808,21 @@ namespace ProjectTaskManagement.Infrastructure.Migrations
 
             modelBuilder.Entity("ProjectTaskManagement.Domain.Entities.Attachment", b =>
                 {
+                    b.HasOne("ProjectTaskManagement.Domain.Entities.BoardMember", "BoardMember")
+                        .WithMany()
+                        .HasForeignKey("BoardMemberId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("ProjectTaskManagement.Domain.Entities.TaskItem", "Task")
                         .WithMany()
                         .HasForeignKey("TaskId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("ProjectTaskManagement.Domain.Entities.User", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                    b.Navigation("BoardMember");
 
                     b.Navigation("Task");
-
-                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("ProjectTaskManagement.Domain.Entities.Board", b =>
@@ -857,9 +868,9 @@ namespace ProjectTaskManagement.Infrastructure.Migrations
 
             modelBuilder.Entity("ProjectTaskManagement.Domain.Entities.ChecklistItem", b =>
                 {
-                    b.HasOne("ProjectTaskManagement.Domain.Entities.User", "AssignedUser")
+                    b.HasOne("ProjectTaskManagement.Domain.Entities.BoardMember", "BoardMember")
                         .WithMany()
-                        .HasForeignKey("AssignedUserId");
+                        .HasForeignKey("BoardMemberId");
 
                     b.HasOne("ProjectTaskManagement.Domain.Entities.Checklist", "Checklist")
                         .WithMany("Items")
@@ -867,9 +878,17 @@ namespace ProjectTaskManagement.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("AssignedUser");
+                    b.HasOne("ProjectTaskManagement.Domain.Entities.TaskItem", "Task")
+                        .WithMany()
+                        .HasForeignKey("TaskId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("BoardMember");
 
                     b.Navigation("Checklist");
+
+                    b.Navigation("Task");
                 });
 
             modelBuilder.Entity("ProjectTaskManagement.Domain.Entities.Conversation", b =>
@@ -958,40 +977,40 @@ namespace ProjectTaskManagement.Infrastructure.Migrations
 
             modelBuilder.Entity("ProjectTaskManagement.Domain.Entities.TaskAssignee", b =>
                 {
+                    b.HasOne("ProjectTaskManagement.Domain.Entities.BoardMember", "BoardMember")
+                        .WithMany()
+                        .HasForeignKey("BoardMemberId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("ProjectTaskManagement.Domain.Entities.TaskItem", "Task")
                         .WithMany("Assignees")
                         .HasForeignKey("TaskId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("ProjectTaskManagement.Domain.Entities.User", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                    b.Navigation("BoardMember");
 
                     b.Navigation("Task");
-
-                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("ProjectTaskManagement.Domain.Entities.TaskComment", b =>
                 {
+                    b.HasOne("ProjectTaskManagement.Domain.Entities.BoardMember", "BoardMember")
+                        .WithMany()
+                        .HasForeignKey("BoardMemberId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("ProjectTaskManagement.Domain.Entities.TaskItem", "Task")
                         .WithMany()
                         .HasForeignKey("TaskId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("ProjectTaskManagement.Domain.Entities.User", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                    b.Navigation("BoardMember");
 
                     b.Navigation("Task");
-
-                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("ProjectTaskManagement.Domain.Entities.TaskItem", b =>

@@ -36,7 +36,10 @@ namespace ProjectTaskManagement.Application.Services.ChecklistItems
             return _checklistItemRepository.GetByIdAsync(id);   
         }
 
-
+        public Task<List<ChecklistItem>> GetByTaskItemIdAsync(int taskItemId)
+        {
+            return _checklistItemRepository.GetByTaskItemIdAsync(taskItemId);
+        }
 
         public Task UpdateAsync(ChecklistItem entity)
         {

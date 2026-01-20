@@ -32,6 +32,19 @@ namespace ProjectTaskManagement.Host.Controllers
             return Ok(user);
         }
 
+        [HttpGet("GetByTaskItemIdAsync/{id}")]
+        public async Task<ActionResult<List<TaskAssignee>>> GetByTaskItemId(int id)
+        {
+            var taskAssignees = await _taskAssigneeAppService.GetByTaskItemIdAsync(id);
+
+            if (taskAssignees == null || !taskAssignees.Any())
+            {
+                return NotFound();
+            }
+
+            return Ok(taskAssignees);
+        }
+
         [HttpPost("Create")]
         public async Task<ActionResult> Create([FromBody] TaskAssignee taskAssignee)
         {
