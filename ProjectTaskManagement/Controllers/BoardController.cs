@@ -82,6 +82,17 @@ namespace ProjectTaskManagement.Host.Controllers
             return NoContent();
         }
 
+        [HttpGet("GetBoardsByUserId")]
+        public async Task<ActionResult<List<Board>>> GetBoardsByUserId([FromQuery] int userId)
+        {
+            if (userId <= 0)
+            {
+                return BadRequest("UserId phải lớn hơn 0.");
+            }
 
+            var boards = await _boardAppService.GetBoardsByUserIdAsync(userId);
+
+            return Ok(boards);  // trả [] nếu không có
+        }
     }
 }

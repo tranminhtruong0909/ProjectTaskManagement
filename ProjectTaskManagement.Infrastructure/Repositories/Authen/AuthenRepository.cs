@@ -50,7 +50,9 @@ namespace ProjectTaskManagement.Infrastructure.Repositories.Authen
                     {
                         Id = user.Id,
                         Username = user.Username,
-                        Email = user.Email
+                        Email = user.Email,
+                        IsActive = user.IsActive,
+                        IsFirstLogin = user.IsFirstLogin
                     }
                 };
 
@@ -83,7 +85,7 @@ namespace ProjectTaskManagement.Infrastructure.Repositories.Authen
                 Username = registerModel.Username,
                 Email = registerModel.Email,
                 PasswordHash = hash,
-                RoleId = 6 // ✅ GÁN MẶC ĐỊNH ROLE USER = 6
+                RoleId = 6 
             };
 
             _context.Users.Add(newUser);

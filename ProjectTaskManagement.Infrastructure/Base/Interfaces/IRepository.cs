@@ -14,5 +14,6 @@ namespace ProjectTaskManagement.Infrastructure.Base.Interface
         Task UpdateAsync(T entity);
 
         Task DeleteAsync(int id);
+
     }
 }

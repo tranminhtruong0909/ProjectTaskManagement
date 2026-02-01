@@ -59,6 +59,20 @@ namespace ProjectTaskManagement.Host.Controllers
             return NoContent();
         }
 
+        [HttpGet("GetByUserId")]
+        public async Task<ActionResult<List<Workspace>>> GetByUserId([FromQuery] int userId)
+        {
+            if (userId <= 0)
+            {
+                return BadRequest("UserId phải lớn hơn 0");
+            }
+
+            var workspaces = await _workspaceAppService.GetWorkspacesByUserIdAsync(userId);
+
+            // Nếu không có workspace nào → có thể trả về Ok([]) hoặc NotFound tùy yêu cầu
+            // Ở đây trả về mảng rỗng là hợp lý nhất
+            return Ok(workspaces);
+        }
 
     }
 }

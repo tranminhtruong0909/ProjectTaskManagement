@@ -15,7 +15,9 @@ namespace ProjectTaskManagement.Application.Services.Boards.Dtos
 
         public int WorkspaceId { get; set; }
 
-        public string? BackgroundImage { get; set; }
+        public string? BackgroundImageBase64 { get; set; }
+
+        public string? BackgroundAnimation { get; set; }
 
         public string Visibility { get; set; } = "private";
     }

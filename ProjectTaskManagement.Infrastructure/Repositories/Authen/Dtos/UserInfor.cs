@@ -11,5 +11,7 @@ namespace ProjectTaskManagement.Infrastructure.Repositories.Authen.Dtos
         public int Id { get; set; }
         public string? Username { get; set; }
         public string? Email { get; set; }
+        public bool IsActive { get; set; }
+        public bool IsFirstLogin { get; set; }
     }
 }

@@ -13,5 +13,6 @@ namespace ProjectTaskManagement.Application.Services.Boards
     {
         Task<List<Board>> GetBoardsByWorkspaceIdAsync(int workspaceId);
         Task<int> CreateBoardAsync(CreateBoardDto dto, int currentUserId);
+        Task<List<Board>> GetBoardsByUserIdAsync(int userId);
     }
 }

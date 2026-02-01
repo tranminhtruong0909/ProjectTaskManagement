@@ -17,7 +17,7 @@ namespace ProjectTaskManagement.Domain.Entities
         public long FileSize { get; set; }
         public string MimeType { get; set; }
         public DateTime UploadedAt { get; set; } = DateTime.UtcNow;
-        public virtual TaskItem Task { get; set; }
-        public virtual BoardMember BoardMember { get; set; }
+        public virtual TaskItem? Task { get; set; }
+        public virtual BoardMember? BoardMember { get; set; }
     }
 }

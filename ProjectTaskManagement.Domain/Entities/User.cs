@@ -21,7 +21,9 @@ namespace ProjectTaskManagement.Domain.Entities
         [MaxLength(200)]
         public string? FullName { get; set; }
 
-        public string? AvatarUrl { get; set; }
+        //public string? AvatarUrl { get; set; }
+
+        public byte[]? Avatar { get; set; }
 
         [Required]
         public string PasswordHash { get; set; } = string.Empty;

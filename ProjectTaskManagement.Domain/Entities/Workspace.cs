@@ -1,11 +1,7 @@
 ﻿using ProjectTaskManagement.Domain.Common;
 using ProjectTaskManagement.Domain.Enum;
-using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Collections.Generic;
 
 namespace ProjectTaskManagement.Domain.Entities
 {
@@ -18,9 +14,14 @@ namespace ProjectTaskManagement.Domain.Entities
         public string? Description { get; set; }
 
         public int OwnerId { get; set; }
-        public User Owner { get; set; } = default!;
+
+        public User? Owner { get; set; } = default!;
 
         // Navigation
         public ICollection<Board> Boards { get; set; } = new List<Board>();
+
+        // Thêm trường mới: BackgroundAnimation (string)
+        [MaxLength(100)]
+        public string? BackgroundAnimation { get; set; }
     }
 }

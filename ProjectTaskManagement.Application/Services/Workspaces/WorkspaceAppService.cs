@@ -42,5 +42,10 @@ namespace ProjectTaskManagement.Application.Services.Workspaces
         {
             return _workspaceRepository.UpdateAsync(entity);
         }
+
+        public async Task<List<Workspace>> GetWorkspacesByUserIdAsync(int userId)
+        {
+            return await _workspaceRepository.GetWorkspacesByUserIdAsync(userId);
+        }
     }
 }

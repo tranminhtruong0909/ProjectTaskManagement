@@ -1,4 +1,5 @@
-﻿using ProjectTaskManagement.Domain.Entities;
+﻿using Microsoft.EntityFrameworkCore;
+using ProjectTaskManagement.Domain.Entities;
 using ProjectTaskManagement.Infrastructure.Base.Repositories;
 using ProjectTaskManagement.Infrastructure.Interfaces;
 using System;
@@ -13,6 +14,15 @@ namespace ProjectTaskManagement.Infrastructure.Repositories.Workspaces
     {
         public WorkspacesRepository(ApplicationDbContext context) : base(context)
         {
+
+        }
+        public async Task<List<Workspace>> GetWorkspacesByUserIdAsync(int userId)
+        {
+            return await _context.Workspaces
+                .Where(w => w.OwnerId == userId)
+                // Bỏ .Include(w => w.Owner)
+                .OrderByDescending(w => w.CreatedAt)
+                .ToListAsync();
         }
     }
 }

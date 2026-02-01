@@ -22,5 +22,18 @@ namespace ProjectTaskManagement.Infrastructure.Repositories.Boards
                 .Where(b => b.WorkspaceId == workspaceId)
                 .ToListAsync();
         }
+
+        public async Task<List<Board>> GetBoardsByUserIdAsync(int userId)
+        {
+            return await _context.Boards
+                .Where(b =>
+                    !b.IsDeleted &&
+                    (
+                        b.Workspace.OwnerId == userId ||
+                        b.BoardMembers.Any(bm => bm.UserId == userId && !bm.IsDeleted)
+                    ))
+                .OrderBy(b => b.Name)
+                .ToListAsync();
+        }
     }
 }

@@ -33,6 +33,15 @@ namespace ProjectTaskManagement.Host.Controllers
             return Ok(user);
         }
 
+        [HttpGet("GetTaskItemsByTaskListId")]
+        public async Task<ActionResult<List<TaskItem>>> GetTaskItemsByTaskListId(int taskListId)
+        {
+            var taskItems = await _taskItemAppService.GetTaskItemsByTaskListIdAsync(taskListId);
+
+
+            return Ok(taskItems);
+        }
+
         [HttpPost("Create")]
         public async Task<ActionResult> Create([FromBody] TaskItem taskItem)
         {

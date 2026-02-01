@@ -10,5 +10,6 @@ namespace ProjectTaskManagement.Application.Services.Workspaces
 {
     public interface IWorkspaceAppService: IRepository<Workspace>
     {
+        Task<List<Workspace>> GetWorkspacesByUserIdAsync(int userId);
     }
 }

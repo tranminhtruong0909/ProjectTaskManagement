@@ -13,7 +13,7 @@ namespace ProjectTaskManagement.Domain.Entities
         public int BoardMemberId { get; set; }
         public string Content { get; set; }
 
-        public virtual TaskItem Task { get; set; }
-        public virtual BoardMember BoardMember { get; set; }
+        public virtual TaskItem? Task { get; set; }
+        public virtual BoardMember? BoardMember { get; set; }
     }
 }

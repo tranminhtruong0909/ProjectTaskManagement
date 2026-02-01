@@ -90,9 +90,11 @@ namespace ProjectTaskManagement.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("BackgroundImage")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
+                    b.Property<string>("BackgroundAnimation")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<byte[]>("BackgroundImage")
+                        .HasColumnType("varbinary(max)");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
@@ -621,9 +623,6 @@ namespace ProjectTaskManagement.Infrastructure.Migrations
                     b.Property<string>("Description")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<DateTime?>("DueDate")
-                        .HasColumnType("datetime2");
-
                     b.Property<DateTime?>("EndDate")
                         .HasColumnType("datetime2");
 
@@ -710,8 +709,8 @@ namespace ProjectTaskManagement.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("AvatarUrl")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<byte[]>("Avatar")
+                        .HasColumnType("varbinary(max)");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
@@ -769,6 +768,10 @@ namespace ProjectTaskManagement.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("BackgroundAnimation")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
@@ -812,7 +815,7 @@ namespace ProjectTaskManagement.Infrastructure.Migrations
                         .IsRequired();
 
                     b.HasOne("ProjectTaskManagement.Domain.Entities.TaskItem", "Task")
-                        .WithMany()
+                        .WithMany("Attachments")
                         .HasForeignKey("TaskId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -836,7 +839,7 @@ namespace ProjectTaskManagement.Infrastructure.Migrations
             modelBuilder.Entity("ProjectTaskManagement.Domain.Entities.BoardMember", b =>
                 {
                     b.HasOne("ProjectTaskManagement.Domain.Entities.Board", "Board")
-                        .WithMany()
+                        .WithMany("BoardMembers")
                         .HasForeignKey("BoardId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -1000,7 +1003,7 @@ namespace ProjectTaskManagement.Infrastructure.Migrations
                         .IsRequired();
 
                     b.HasOne("ProjectTaskManagement.Domain.Entities.TaskItem", "Task")
-                        .WithMany()
+                        .WithMany("Comments")
                         .HasForeignKey("TaskId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -1054,6 +1057,11 @@ namespace ProjectTaskManagement.Infrastructure.Migrations
                     b.Navigation("Owner");
                 });
 
+            modelBuilder.Entity("ProjectTaskManagement.Domain.Entities.Board", b =>
+                {
+                    b.Navigation("BoardMembers");
+                });
+
             modelBuilder.Entity("ProjectTaskManagement.Domain.Entities.Checklist", b =>
                 {
                     b.Navigation("Items");
@@ -1074,6 +1082,10 @@ namespace ProjectTaskManagement.Infrastructure.Migrations
             modelBuilder.Entity("ProjectTaskManagement.Domain.Entities.TaskItem", b =>
                 {
                     b.Navigation("Assignees");
+
+                    b.Navigation("Attachments");
+
+                    b.Navigation("Comments");
                 });
 
             modelBuilder.Entity("ProjectTaskManagement.Domain.Entities.TaskList", b =>

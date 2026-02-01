@@ -19,6 +19,7 @@ namespace ProjectTaskManagement.Infrastructure.Repositories.Token
         {
             _config = config;
         }
+
         public string GenerateJwtToken(User user)
         {
             var tokenHandler = new JwtSecurityTokenHandler();
@@ -27,22 +28,19 @@ namespace ProjectTaskManagement.Infrastructure.Repositories.Token
             var claims = new List<Claim>
             {
                 new Claim(JwtRegisteredClaimNames.Sub, user.Id.ToString()),
-                new Claim("userID", user.Id.ToString() ?? ""),
+                new Claim("userID", user.Id.ToString()),
                 new Claim("username", user.Username ?? ""),
                 new Claim("email", user.Email ?? ""),
                 new Claim("role", user.Role.Name ),
-                
             };
-            if (!string.IsNullOrEmpty(user.AvatarUrl))
-            {
-                claims.Add(new Claim("avatar", user.AvatarUrl));
-            }
 
             var tokenDescriptor = new SecurityTokenDescriptor
             {
                 Subject = new ClaimsIdentity(claims),
                 Expires = DateTime.UtcNow.AddMinutes(30),
-                SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(key), SecurityAlgorithms.HmacSha256Signature)
+                SigningCredentials = new SigningCredentials(
+                    new SymmetricSecurityKey(key),
+                    SecurityAlgorithms.HmacSha256Signature)
             };
 
             var token = tokenHandler.CreateToken(tokenDescriptor);
@@ -54,13 +52,13 @@ namespace ProjectTaskManagement.Infrastructure.Repositories.Token
             if (token == null) return null;
 
             var tokenHandler = new JwtSecurityTokenHandler();
-            var key = Encoding.ASCII.GetBytes(_config["Jwt:Key"]); 
+            var key = Encoding.ASCII.GetBytes(_config["Jwt:Key"]);
 
             try
             {
                 tokenHandler.ValidateToken(token, new TokenValidationParameters
                 {
-                    ValidateIssuerSigningKey = true,  
+                    ValidateIssuerSigningKey = true,
                     IssuerSigningKey = new SymmetricSecurityKey(key),
                     ValidateIssuer = false,
                     ValidateAudience = false,
@@ -69,11 +67,7 @@ namespace ProjectTaskManagement.Infrastructure.Repositories.Token
                 }, out SecurityToken validatedToken);
 
                 var jwtToken = (JwtSecurityToken)validatedToken;
-
                 var userId = int.Parse(jwtToken.Claims.First(x => x.Type == JwtRegisteredClaimNames.Sub).Value);
-                var userName = jwtToken.Claims.First(x => x.Type == "username").Value;
-                var email = jwtToken.Claims.First(x => x.Type == "email").Value;
-                var avatar = jwtToken.Claims.First(x => x.Type == "avatar").Value;
 
                 return userId;
             }

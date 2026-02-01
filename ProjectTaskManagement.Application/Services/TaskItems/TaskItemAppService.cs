@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using ProjectTaskManagement.Domain.Dtos;
 
 namespace ProjectTaskManagement.Application.Services.TaskItems
 {
@@ -41,6 +42,10 @@ namespace ProjectTaskManagement.Application.Services.TaskItems
         Task IRepository<TaskItem>.UpdateAsync(TaskItem entity)
         {
             return _taskItemRepository.UpdateAsync(entity);
+        }
+        public Task<List<TaskItemDto>> GetTaskItemsByTaskListIdAsync(int taskListId)
+        {
+            return _taskItemRepository.GetTaskItemsByTaskListIdAsync(taskListId);
         }
     }
 }

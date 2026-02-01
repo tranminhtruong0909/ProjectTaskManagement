@@ -13,7 +13,7 @@ namespace ProjectTaskManagement.Domain.Entities
         public int BoardMemberId { get; set; }
         public DateTime AssignedAt { get; set; } = DateTime.UtcNow;
 
-        public virtual TaskItem Task { get; set; }
-        public virtual BoardMember BoardMember { get; set; }
+        public virtual TaskItem? Task { get; set; }
+        public virtual BoardMember? BoardMember { get; set; }
     }
 }

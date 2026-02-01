@@ -1,14 +1,9 @@
 ﻿using ProjectTaskManagement.Domain.Common;
-using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace ProjectTaskManagement.Domain.Entities
 {
-    public class Board: BaseEntity<int>
+    public class Board : BaseEntity<int>
     {
         [Required]
         [MaxLength(150)]
@@ -17,14 +12,18 @@ namespace ProjectTaskManagement.Domain.Entities
         public string? Description { get; set; }
 
         public int WorkspaceId { get; set; }
+
         public Workspace? Workspace { get; set; } = default!;
 
-        [MaxLength(500)]
-        public string? BackgroundImage { get; set; }
+        public byte[]? BackgroundImage { get; set; }
+
+        public string? BackgroundAnimation { get; set; }
 
         [MaxLength(20)]
         public string Visibility { get; set; } = "private";
 
         public bool IsClosed { get; set; } = false;
+
+        public ICollection<BoardMember>? BoardMembers { get; set; } = new List<BoardMember>();
     }
 }

@@ -59,8 +59,11 @@ namespace ProjectTaskManagement.Application.Services.Boards
             {
                 Name = dto.Name,
                 WorkspaceId = dto.WorkspaceId,
-                BackgroundImage = dto.BackgroundImage,
-                Description = dto.Description
+                BackgroundImage = string.IsNullOrWhiteSpace(dto.BackgroundImageBase64)
+                ? null
+                : Convert.FromBase64String(dto.BackgroundImageBase64.Trim()),
+                Description = dto.Description,
+                BackgroundAnimation = dto.BackgroundAnimation
             };
 
             await _boardRepository.AddAsync(board);
@@ -76,6 +79,11 @@ namespace ProjectTaskManagement.Application.Services.Boards
             await _boardMemberRepository.AddAsync(boardMember);
 
             return board.Id;
+        }
+
+        public async Task<List<Board>> GetBoardsByUserIdAsync(int userId)
+        {
+            return await _boardRepository.GetBoardsByUserIdAsync(userId);
         }
     }
 }

@@ -11,7 +11,7 @@ namespace ProjectTaskManagement.Infrastructure.Interfaces
 {
     public interface IWorkspaceRepository: IRepository<Workspace>
     {
+        Task<List<Workspace>> GetWorkspacesByUserIdAsync(int userId);
 
-       
     }
 }
