@@ -3,6 +3,7 @@ using ProjectTaskManagement.Application.Services.Attachments;
 using ProjectTaskManagement.Application.Services.Authen;
 using ProjectTaskManagement.Application.Services.BoardMembers;
 using ProjectTaskManagement.Application.Services.Boards;
+using ProjectTaskManagement.Application.Services.Chatbot;
 using ProjectTaskManagement.Application.Services.ChecklistItems;
 using ProjectTaskManagement.Application.Services.CheckLists;
 using ProjectTaskManagement.Application.Services.ConversationParticipants;
@@ -44,6 +45,7 @@ namespace ProjectTaskManagement.Application.Configurations
             services.AddScoped<IConversationParticipantAppService, ConversationParticipantAppService>();
             services.AddScoped<IChecklistItemAppService, ChecklistItemAppService>();
             services.AddScoped<IAttachmentAppService, AttachmentAppService>();
+            services.AddScoped<IChatbotAppService, ChatbotAppService>();
 
 
             return services;

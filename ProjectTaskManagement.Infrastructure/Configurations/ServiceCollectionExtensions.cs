@@ -6,6 +6,7 @@ using ProjectTaskManagement.Infrastructure.Repositories.Attachments;
 using ProjectTaskManagement.Infrastructure.Repositories.Authen;
 using ProjectTaskManagement.Infrastructure.Repositories.BoardMembers;
 using ProjectTaskManagement.Infrastructure.Repositories.Boards;
+using ProjectTaskManagement.Infrastructure.Repositories.Chatbot;
 using ProjectTaskManagement.Infrastructure.Repositories.ChecklistItems;
 using ProjectTaskManagement.Infrastructure.Repositories.Checklists;
 using ProjectTaskManagement.Infrastructure.Repositories.ConversationParticipants;
@@ -45,6 +46,7 @@ namespace ProjectTaskManagement.Infrastructure.Configurations
             services.AddScoped<IConversationRepository, ConversationRepository>();
             services.AddScoped<IConversationParticipantRepository, ConversationParticipantRepository>();
             services.AddScoped<IAttachmentRepository, AttachmentRepository>();
+            services.AddScoped<IChatbotRepository, ChatbotRepository>();
 
             return services;
         }
