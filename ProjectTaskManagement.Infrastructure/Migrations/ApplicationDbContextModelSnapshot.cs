@@ -43,7 +43,6 @@ namespace ProjectTaskManagement.Infrastructure.Migrations
                         .HasColumnType("bigint");
 
                     b.Property<string>("FileUrl")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Filename")
