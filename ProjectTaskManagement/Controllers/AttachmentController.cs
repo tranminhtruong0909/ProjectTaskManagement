@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using ProjectTaskManagement.Application.Services.Attachments;
+using ProjectTaskManagement.Application.Services.Attachments.Dtos;
 using ProjectTaskManagement.Application.Services.Authen;
 using ProjectTaskManagement.Domain.Entities;
 
@@ -47,10 +48,22 @@ namespace ProjectTaskManagement.Host.Controllers
         }
 
         [HttpPost("Create")]
-        public async Task<ActionResult> Create([FromBody]  Attachment checklistItem)
+        public async Task<ActionResult<Attachment>> Create([FromForm] CreateAttachmentDto dto)
         {
-            await _attachmentAppService.AddAsync(checklistItem);
-            return CreatedAtAction(nameof(GetById), new { id = checklistItem.Id }, checklistItem);
+            try
+            {
+                var attachment = await _attachmentAppService.CreateWithFileAsync(dto);
+                return CreatedAtAction(nameof(GetById), new { id = attachment.Id }, attachment);
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(new { error = ex.Message });
+            }
+            catch (Exception ex)
+            {
+                // Log lỗi nếu có logger
+                return StatusCode(500, new { error = "Lỗi server: " + ex.Message });
+            }
         }
 
         [HttpPut("Update/{id}")]

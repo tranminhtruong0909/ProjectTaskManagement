@@ -13,7 +13,7 @@ namespace ProjectTaskManagement.Domain.Entities
         public int BoardMemberId { get; set; }
         public string Filename { get; set; }
         public string OriginalFilename { get; set; }
-        public string FileUrl { get; set; }
+        public string? FileUrl { get; set; }
         public long FileSize { get; set; }
         public string MimeType { get; set; }
         public DateTime UploadedAt { get; set; } = DateTime.UtcNow;
